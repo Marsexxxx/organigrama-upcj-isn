@@ -1,4 +1,3 @@
-cat << 'EOF' > AGENTS.md
 # Organigrama Interactivo UPCJ / ISN
 
 ## Stack Técnico
@@ -29,4 +28,3 @@ cat << 'EOF' > AGENTS.md
 - Código limpio y estrictamente modular (separar datos, componentes UI, lógica del árbol y utilidades de exportación).
 - Sin comentarios inline innecesarios en el código.
 - Al editar, aplicar cambios puntuales sin reescribir archivos completos innecesariamente.
-EOF
