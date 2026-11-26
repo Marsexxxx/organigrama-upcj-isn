@@ -6,25 +6,29 @@
 - Exportación a PDF: jsPDF combinado con exportación de alta resolución de d3-org-chart
 - Iconografía: lucide-react
 
-## Estilo Visual y Branding
-- Estética Minimalist SaaS limpia (fondos blancos y grises muy suaves, bordes sutiles, tarjetas compactas).
-- Paleta corporativa ASR Group:
-  - Verde primario: #008F76 (RGB 0, 143, 118)
-  - Verde acento: #7EC34A (RGB 126, 195, 74)
-  - Neutros: escala slate/gray limpia.
-- Semántica visual de tarjetas:
-  - Posiciones UPCJ diferenciadas con badge sutil.
-  - Vacantes y puestos temporales resaltados con etiquetas rojas claras y filtrables.
-  - Cambios o ingresos recientes resaltables en amarillo suave.
+## Paleta Oficial Corporativa ASR Group (Prioridad Verdes y Grises)
+- Primary brand colors:
+  - Verde corporativo oscuro: #008F4C (RGB 0, 143, 76)
+  - Verde corporativo medio: #7EC34A (RGB 126, 195, 74)
+  - Verde lima acento: #BCD853 (RGB 188, 216, 83)
+- Grayscale values:
+  - Negro texto principal: #000000 (RGB 0, 0, 0)
+  - Gris oscuro texto/iconos: #636466 (RGB 99, 100, 102)
+  - Gris medio bordes/conectores: #A7A9AC (RGB 167, 169, 172)
+- Secondary palette (uso estrictamente semántico y discreto):
+  - Amarillo destacado: #FFDD09 (RGB 255, 221, 9)
+  - Azul cielo (Posiciones UPCJ en vista ISN): #A4DBE8 (RGB 164, 219, 232)
+  - Naranja/Terracota (Vacantes y Temporales): #DB6B30 (RGB 219, 107, 48)
+  - Verde oliva apoyo: #719949 (RGB 113, 153, 73)
+  - Verde pálido resaltado suave: #D9EA9A (RGB 217, 234, 154)
+  - Azul marino acento puntual: #003A70 (RGB 0, 58, 112)
 
 ## Funcionalidades Clave
-- Vistas conmutables: Completo, ISN y UPCJ.
-- Colapsar y expandir ramas, zoom, paneo y buscador con enfoque automático al nodo.
-- Edición directa en la web mediante panel lateral (Drawer): editar puesto, titular, estatus, conteos de personal fijo/temporal, agregar subordinados, reasignar jefe o eliminar nodos.
-- Exportación a PDF (árbol completo o vista actual) e importación/exportación de respaldo en JSON.
-- Barra superior con KPIs en vivo (Total, Fijos, Temporales, Vacantes).
+- Dos vistas independientes fieles al PDF: UPCJ e ISN.
+- Layout compacto con colapsar/expandir, zoom, paneo y buscador con enfoque automático.
+- Edición en vivo mediante NodeDrawer lateral derecho con guardado persistente.
+- Exportación a PDF horizontal de alta nitidez con encabezado corporativo.
 
 ## Reglas de Código
-- Código limpio y estrictamente modular (separar datos, componentes UI, lógica del árbol y utilidades de exportación).
-- Sin comentarios inline innecesarios en el código.
-- Al editar, aplicar cambios puntuales sin reescribir archivos completos innecesariamente.
+- Código limpio y modular, sin comentarios inline.
+- Modificaciones puntuales sin reescribir archivos completos innecesariamente.

@@ -1,0 +1,1305 @@
+[
+  {
+    "id": "dir-agri",
+    "parentId": "",
+    "role": "Director de Agricultura",
+    "area": "Dirección",
+    "company": "ISN-UPCJ",
+    "view": "BOTH",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Bartolomeu Marques", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "asist-of-local",
+    "parentId": "ger-campo",
+    "role": "Asistente Oficina Local",
+    "area": "Administración ISN",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Alma Rosa Marquez", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "aux-serv-gen",
+    "parentId": "asist-of-local",
+    "role": "Auxiliar de Servicios Generales",
+    "area": "Administración ISN",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Alma Gpe. Garcia", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "ger-campo",
+    "parentId": "dir-agri",
+    "role": "Gerente de Campo",
+    "area": "Campo ISN",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Marcos Da Silva", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "coord-zona",
+    "parentId": "ger-campo",
+    "role": "Coordinador de Zona",
+    "area": "Campo ISN",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Ivan Aburto", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "jefe-div-omealca",
+    "parentId": "coord-zona",
+    "role": "Jefe de División Local / Omealca",
+    "area": "División Omealca",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Miguel Angel Aguilar", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "sup-zona-omealca",
+    "parentId": "jefe-div-omealca",
+    "role": "Supervisor de Zona",
+    "area": "División Omealca",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Francisco Javier Verdejo", "status": "activo", "highlighted": false },
+      { "name": "Juan Cortes Sedas", "status": "activo", "highlighted": false },
+      { "name": "Jose Ramón Aguilar", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "asist-of-omealca",
+    "parentId": "sup-zona-omealca",
+    "role": "Asistente Oficina Omealca",
+    "area": "División Omealca",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Cintia Cabrera Crippa", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "jefe-div-fortin",
+    "parentId": "coord-zona",
+    "role": "Jefe de División Fortin",
+    "area": "División Fortín",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Edgar Velez Rocha", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "sup-zona-fortin",
+    "parentId": "jefe-div-fortin",
+    "role": "Supervisor de Zona",
+    "area": "División Fortín",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Guillermo Rojas", "status": "activo", "highlighted": false },
+      { "name": "Juan Carlos Lopez", "status": "activo", "highlighted": false },
+      { "name": "Luis Mario Beltrán", "status": "activo", "highlighted": true }
+    ],
+    "groups": []
+  },
+  {
+    "id": "asist-of-fortin",
+    "parentId": "sup-zona-fortin",
+    "role": "Asistente Oficina Fortin",
+    "area": "División Fortín",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Guadalupe Ramirez A.", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "jefe-div-tb",
+    "parentId": "ger-campo",
+    "role": "Jefe de División Tierra Blanca / Joachin",
+    "area": "División Tierra Blanca",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Juan Carlos Morales", "status": "activo", "highlighted": true }
+    ],
+    "groups": []
+  },
+  {
+    "id": "sup-zona-tb",
+    "parentId": "jefe-div-tb",
+    "role": "Supervisor de Zona",
+    "area": "División Tierra Blanca",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Salvador Espinoza", "status": "activo", "highlighted": false },
+      { "name": "Obed Ortiz Martinez", "status": "activo", "highlighted": false },
+      { "name": "Luis Yaudiel Rico", "status": "activo", "highlighted": false },
+      { "name": "Auriel Serrano", "status": "activo", "highlighted": false },
+      { "name": "Noel Esteban de León", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "asist-of-tb",
+    "parentId": "sup-zona-tb",
+    "role": "Asistente Oficina Tierra Blanca / Piedras Negras",
+    "area": "División Tierra Blanca",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Maria Gpe Manzano L.", "status": "activo", "highlighted": false },
+      { "name": "Vacante", "status": "vacante", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "jefe-patio",
+    "parentId": "ger-campo",
+    "role": "Jefe de Patio",
+    "area": "Patio",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Juan Carlos Rodriguez", "status": "activo", "highlighted": true }
+    ],
+    "groups": []
+  },
+  {
+    "id": "sup-patio",
+    "parentId": "jefe-patio",
+    "role": "Supervisor de Patio",
+    "area": "Patio",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Temporal", "status": "temporal", "highlighted": false },
+      { "name": "Temporal", "status": "temporal", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "aux-patio",
+    "parentId": "sup-patio",
+    "role": "Auxiliares de Patio",
+    "area": "Patio",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [],
+    "groups": [
+      { "label": "Temporal", "count": 12, "type": "temporal" }
+    ]
+  },
+  {
+    "id": "rel-caneras",
+    "parentId": "dir-agri",
+    "role": "Relaciones Cañeras",
+    "area": "Relaciones Cañeras",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Mauricio Galán", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "ger-plan-ctrl",
+    "parentId": "dir-agri",
+    "role": "Gerente de Planeación y Control ISN-UPCJ",
+    "area": "Planeación y Control",
+    "company": "ISN-UPCJ",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Murilo Antonio", "status": "activo", "highlighted": true }
+    ],
+    "groups": []
+  },
+  {
+    "id": "jefe-plan",
+    "parentId": "ger-plan-ctrl",
+    "role": "Jefe de Planeación",
+    "area": "Planeación y Control",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Edith Yuliana Lopez", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "quimico-campo",
+    "parentId": "jefe-plan",
+    "role": "Químico de Campo",
+    "area": "Planeación y Control",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Marypaz Miralrio Glez", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "aux-lab",
+    "parentId": "quimico-campo",
+    "role": "Auxiliares de Laboratorio",
+    "area": "Planeación y Control",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [],
+    "groups": [
+      { "label": "Temporal", "count": 2, "type": "temporal" }
+    ]
+  },
+  {
+    "id": "lider-brigada",
+    "parentId": "jefe-plan",
+    "role": "Líder de Brigada",
+    "area": "Planeación y Control",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Rolando Torres", "status": "activo", "highlighted": false },
+      { "name": "Temporal", "status": "temporal", "highlighted": false },
+      { "name": "Temporal", "status": "temporal", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "aux-muestreo",
+    "parentId": "lider-brigada",
+    "role": "Auxiliar de Muestreo",
+    "area": "Planeación y Control",
+    "company": "ISN",
+    "view": "ISN",
+    "isUpcjPosition": false,
+    "people": [
+      { "name": "Manuel Sanchez", "status": "activo", "highlighted": false }
+    ],
+    "groups": [
+      { "label": "Temporal", "count": 3, "type": "temporal" }
+    ]
+  },
+  {
+    "id": "jefe-ctrl-agri",
+    "parentId": "ger-plan-ctrl",
+    "role": "Jefe de Control Agrícola",
+    "area": "Control Agrícola",
+    "company": "UPCJ",
+    "view": "ISN",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Pedro Cruz Ruiz", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "analista-agri",
+    "parentId": "jefe-ctrl-agri",
+    "role": "Analista Agrícola",
+    "area": "Control Agrícola",
+    "company": "UPCJ",
+    "view": "ISN",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Yelitza Martinez", "status": "activo", "highlighted": false },
+      { "name": "Vacante", "status": "vacante", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "analista-pcm",
+    "parentId": "jefe-ctrl-agri",
+    "role": "Analista PCM",
+    "area": "Control Agrícola",
+    "company": "UPCJ",
+    "view": "ISN",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Karla Paola Pulido", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "becario-pcm",
+    "parentId": "analista-pcm",
+    "role": "Becario PCM",
+    "area": "Control Agrícola",
+    "company": "UPCJ",
+    "view": "ISN",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Edith Arcos", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "analista-alm",
+    "parentId": "jefe-ctrl-agri",
+    "role": "Analista Almacenes",
+    "area": "Control Agrícola",
+    "company": "UPCJ",
+    "view": "ISN",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Fatima Pioquinto", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "almacenista",
+    "parentId": "analista-alm",
+    "role": "Almacenista",
+    "area": "Control Agrícola",
+    "company": "UPCJ",
+    "view": "ISN",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Enrique Vazquez", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "jefe-comb-veh",
+    "parentId": "ger-plan-ctrl",
+    "role": "Jefe de Combustible y Parque Vehicular",
+    "area": "Combustible y Parque Vehicular",
+    "company": "UPCJ",
+    "view": "ISN",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Alejandro Alvarez", "status": "activo", "highlighted": true }
+    ],
+    "groups": []
+  },
+  {
+    "id": "tec-mant-veh",
+    "parentId": "jefe-comb-veh",
+    "role": "Técnico de Mantenimiento",
+    "area": "Combustible y Parque Vehicular",
+    "company": "UPCJ",
+    "view": "ISN",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Jose Juan Moreno C.", "status": "activo", "highlighted": false },
+      { "name": "David Alcantara Moreno", "status": "activo", "highlighted": true }
+    ],
+    "groups": []
+  },
+  {
+    "id": "aux-pcm",
+    "parentId": "jefe-comb-veh",
+    "role": "Auxiliar de PCM",
+    "area": "Combustible y Parque Vehicular",
+    "company": "UPCJ",
+    "view": "ISN",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Avizai Nabor Ventura", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "talachero",
+    "parentId": "aux-pcm",
+    "role": "Talachero",
+    "area": "Combustible y Parque Vehicular",
+    "company": "UPCJ",
+    "view": "ISN",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Jose Rodrigo Martinez", "status": "activo", "highlighted": false },
+      { "name": "Felix Edel Lopez", "status": "activo", "highlighted": false },
+      { "name": "Ricardo Solano Peña", "status": "activo", "highlighted": true }
+    ],
+    "groups": []
+  },
+  {
+    "id": "conserje",
+    "parentId": "talachero",
+    "role": "Conserje",
+    "area": "Combustible y Parque Vehicular",
+    "company": "UPCJ",
+    "view": "ISN",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Teodora Lagunes M.", "status": "activo", "highlighted": false },
+      { "name": "Luis Adrian Hernández", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "aux-lavado",
+    "parentId": "conserje",
+    "role": "Auxiliar de Lavado",
+    "area": "Combustible y Parque Vehicular",
+    "company": "UPCJ",
+    "view": "ISN",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Oscar Prezas", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "op-camion-rep",
+    "parentId": "jefe-comb-veh",
+    "role": "Operador de Camión Repartidor",
+    "area": "Combustible y Parque Vehicular",
+    "company": "UPCJ",
+    "view": "ISN",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Jose M. Hernandez", "status": "activo", "highlighted": false },
+      { "name": "Martin Rivera Montiel", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "analista-geotec",
+    "parentId": "jefe-comb-veh",
+    "role": "Analista Agrícola Geotecnología",
+    "area": "Combustible y Parque Vehicular",
+    "company": "UPCJ",
+    "view": "ISN",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Juan Carlos Gomez", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "ger-agri-mant",
+    "parentId": "dir-agri",
+    "role": "Gerente de Agricultura y Mantenimiento",
+    "area": "Gerencia UPCJ",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Deusdete Alves", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "coord-riego",
+    "parentId": "ger-agri-mant",
+    "role": "Coordinador de Riego y Labores Culturales",
+    "area": "Riego y Labores Culturales",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Jorge Torres", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "sup-tb",
+    "parentId": "coord-riego",
+    "role": "Supervisor Tierra Blanca",
+    "area": "Riego y Labores Culturales",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "José Jacobo Celis", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "lider-prod-tb",
+    "parentId": "sup-tb",
+    "role": "Líder de Producción",
+    "area": "Tierra Blanca",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Angel Malpica", "status": "activo", "highlighted": false },
+      { "name": "Francisco Tomas", "status": "activo", "highlighted": false },
+      { "name": "Oldani Cruz", "status": "activo", "highlighted": false },
+      { "name": "Tomas Maza Mayo", "status": "activo", "highlighted": false },
+      { "name": "Vacante", "status": "vacante", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "aux-prod-tb",
+    "parentId": "lider-prod-tb",
+    "role": "Auxiliares de Producción",
+    "area": "Tierra Blanca",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [],
+    "groups": [
+      { "label": "Fijos", "count": 23, "type": "fijo" },
+      { "label": "Temporales", "count": 29, "type": "temporal" }
+    ]
+  },
+  {
+    "id": "sup-pn",
+    "parentId": "coord-riego",
+    "role": "Supervisor Piedras Negras",
+    "area": "Riego y Labores Culturales",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Guillermo Enamorado", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "lider-prod-pn",
+    "parentId": "sup-pn",
+    "role": "Líder de Producción",
+    "area": "Piedras Negras",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Adrián Jair Patraca", "status": "activo", "highlighted": false },
+      { "name": "José Manuel Hernández", "status": "activo", "highlighted": false },
+      { "name": "Luis Gerardo Celis", "status": "activo", "highlighted": false },
+      { "name": "Elias Aguilar", "status": "activo", "highlighted": false },
+      { "name": "Jhovany Uscanga", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "aux-prod-pn",
+    "parentId": "lider-prod-pn",
+    "role": "Auxiliares de Producción",
+    "area": "Piedras Negras",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [],
+    "groups": [
+      { "label": "Fijos", "count": 23, "type": "fijo" },
+      { "label": "Temporales", "count": 29, "type": "temporal" }
+    ]
+  },
+  {
+    "id": "sup-mant-riego",
+    "parentId": "coord-riego",
+    "role": "Supervisor de Mantenimiento Riego",
+    "area": "Riego y Labores Culturales",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Angel Yepez Tello", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "tec-mant-riego",
+    "parentId": "sup-mant-riego",
+    "role": "Técnico de Mantenimiento",
+    "area": "Mantenimiento Riego",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Cesar Leo Fernandez C.", "status": "activo", "highlighted": false },
+      { "name": "Elian Del Río Cristo", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "aux-mant-riego",
+    "parentId": "tec-mant-riego",
+    "role": "Auxiliar de Mantenimiento",
+    "area": "Mantenimiento Riego",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Vacante", "status": "vacante", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "elec-mt",
+    "parentId": "aux-mant-riego",
+    "role": "Eléctrico Media Tensión",
+    "area": "Mantenimiento Riego",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Erick Nava Ramirez", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "sup-fert",
+    "parentId": "coord-riego",
+    "role": "Supervisor de Fertilización",
+    "area": "Fertilización",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Ignacio de Jesús R", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "op-fert",
+    "parentId": "sup-fert",
+    "role": "Operadores",
+    "area": "Fertilización",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [],
+    "groups": [
+      { "label": "Grúa", "count": 1, "type": "fijo" },
+      { "label": "Tractor", "count": 3, "type": "fijo" }
+    ]
+  },
+  {
+    "id": "sup-herb",
+    "parentId": "coord-riego",
+    "role": "Supervisor de Herbicida",
+    "area": "Herbicida",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "José de Jesús Azpiri", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "op-herb",
+    "parentId": "sup-herb",
+    "role": "Operadores",
+    "area": "Herbicida",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [],
+    "groups": [
+      { "label": "Premix", "count": 2, "type": "fijo" },
+      { "label": "Tractor", "count": 4, "type": "fijo" }
+    ]
+  },
+  {
+    "id": "sup-mo",
+    "parentId": "coord-riego",
+    "role": "Supervisor de Mano de Obra",
+    "area": "Mano de Obra",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Joaquin Ramirez", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "lider-prod-mo",
+    "parentId": "sup-mo",
+    "role": "Líder de Producción",
+    "area": "Mano de Obra",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Jonathan Garcia", "status": "activo", "highlighted": false },
+      { "name": "Rodolfo Gomez", "status": "activo", "highlighted": false },
+      { "name": "Tomas Quintana", "status": "activo", "highlighted": false },
+      { "name": "Erick Mendez", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "op-aux-mo",
+    "parentId": "lider-prod-mo",
+    "role": "Operadores y Auxiliares",
+    "area": "Mano de Obra",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [],
+    "groups": [
+      { "label": "Aux. Producción", "count": 50, "type": "fijo" },
+      { "label": "Op. Tractor", "count": 2, "type": "fijo" }
+    ]
+  },
+  {
+    "id": "coord-prep-siembra",
+    "parentId": "ger-agri-mant",
+    "role": "Coordinador de Preparación de Suelos y Siembra",
+    "area": "Preparación de Suelos y Siembra",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Fabio Da Silva", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "lider-siembra-mec",
+    "parentId": "coord-prep-siembra",
+    "role": "Líder de Siembra Mecanizada",
+    "area": "Preparación de Suelos y Siembra",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "David Ramirez", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "op-siembra-mec",
+    "parentId": "lider-siembra-mec",
+    "role": "Operadores y Auxiliares",
+    "area": "Siembra Mecanizada",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [],
+    "groups": [
+      { "label": "Cosechadora", "count": 1, "type": "fijo" },
+      { "label": "Pipa", "count": 1, "type": "fijo" },
+      { "label": "Tractor", "count": 4, "type": "fijo" },
+      { "label": "Camión Semilla", "count": 5, "type": "fijo" },
+      { "label": "Aux. Producción", "count": 5, "type": "fijo" }
+    ]
+  },
+  {
+    "id": "lider-siembra-man",
+    "parentId": "coord-prep-siembra",
+    "role": "Líder de Siembra Manual",
+    "area": "Preparación de Suelos y Siembra",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Miguel A. Martinez", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "op-siembra-man",
+    "parentId": "lider-siembra-man",
+    "role": "Operadores y Auxiliares",
+    "area": "Siembra Manual",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [],
+    "groups": [
+      { "label": "Alzadora", "count": 1, "type": "fijo" },
+      { "label": "Aux. P. Siembra", "count": 20, "type": "fijo" },
+      { "label": "Aux. P. Siembra P.", "count": 5, "type": "fijo" }
+    ]
+  },
+  {
+    "id": "lider-prep-suelos",
+    "parentId": "coord-prep-siembra",
+    "role": "Líder de Preparación de Suelos",
+    "area": "Preparación de Suelos y Siembra",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Vacante", "status": "vacante", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "op-prep-suelos",
+    "parentId": "lider-prep-suelos",
+    "role": "Operadores y Auxiliares",
+    "area": "Preparación de Suelos",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [],
+    "groups": [
+      { "label": "O. Tractor", "count": 2, "type": "fijo" },
+      { "label": "O. Tractor Temp.", "count": 2, "type": "temporal" }
+    ]
+  },
+  {
+    "id": "lider-cos-man-local",
+    "parentId": "coord-prep-siembra",
+    "role": "Líder de Cosecha Manual Local",
+    "area": "Preparación de Suelos y Siembra",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Gabriel Viveros", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "aux-cos-man-local",
+    "parentId": "lider-cos-man-local",
+    "role": "Aux. Producción",
+    "area": "Cosecha Manual Local",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [],
+    "groups": [
+      { "label": "Siembra Temp.", "count": 20, "type": "temporal" }
+    ]
+  },
+  {
+    "id": "lider-finca-local",
+    "parentId": "coord-prep-siembra",
+    "role": "Líder Finca Local",
+    "area": "Preparación de Suelos y Siembra",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Vacante", "status": "vacante", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "op-finca-local",
+    "parentId": "lider-finca-local",
+    "role": "Operadores",
+    "area": "Finca Local",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [],
+    "groups": [
+      { "label": "Tractor", "count": 2, "type": "fijo" },
+      { "label": "Pipa", "count": 1, "type": "fijo" }
+    ]
+  },
+  {
+    "id": "coord-cosecha",
+    "parentId": "ger-agri-mant",
+    "role": "Coordinador de Cosecha",
+    "area": "Cosecha",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Amado Hernández", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "sup-cosecha",
+    "parentId": "coord-cosecha",
+    "role": "Supervisor de Cosecha",
+    "area": "Cosecha",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Florencio Jimenez", "status": "activo", "highlighted": false },
+      { "name": "Oscar Uriel Amaro", "status": "activo", "highlighted": false },
+      { "name": "Amado Jesus Hernandez", "status": "activo", "highlighted": false },
+      { "name": "Daniel Reyes", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "op-cosecha",
+    "parentId": "sup-cosecha",
+    "role": "Operadores",
+    "area": "Cosecha",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [],
+    "groups": [
+      { "label": "Cosechadora", "count": 14, "type": "fijo" },
+      { "label": "Tractor", "count": 26, "type": "fijo" }
+    ]
+  },
+  {
+    "id": "lider-cos-mec",
+    "parentId": "sup-cosecha",
+    "role": "Líder de Cosecha Mecanizada",
+    "area": "Cosecha",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Ismael Ortela", "status": "activo", "highlighted": true }
+    ],
+    "groups": []
+  },
+  {
+    "id": "coord-mant-agri",
+    "parentId": "ger-agri-mant",
+    "role": "Coordinador de Mantenimiento Agrícola",
+    "area": "Mantenimiento Agrícola",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Luis Alberto Ortega", "status": "activo", "highlighted": true }
+    ],
+    "groups": []
+  },
+  {
+    "id": "sup-mant-tracto",
+    "parentId": "coord-mant-agri",
+    "role": "Supervisor de Mantenimiento Tractocamiones",
+    "area": "Mantenimiento Tractocamiones",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Luis Alfonso Bravo", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "tec-mant-tracto",
+    "parentId": "sup-mant-tracto",
+    "role": "Técnico de Mantenimiento",
+    "area": "Mantenimiento Tractocamiones",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Julio Salas Pegueros", "status": "activo", "highlighted": false },
+      { "name": "Orlando Martinez V.", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "aux-mant-tracto",
+    "parentId": "sup-mant-tracto",
+    "role": "Auxiliar de Mantenimiento",
+    "area": "Mantenimiento Tractocamiones",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Hugo Meza", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "elec-tracto",
+    "parentId": "sup-mant-tracto",
+    "role": "Eléctrico",
+    "area": "Mantenimiento Tractocamiones",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Vacante", "status": "vacante", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "sup-mant-tractores",
+    "parentId": "coord-mant-agri",
+    "role": "Supervisor de Mantenimiento de Tractores",
+    "area": "Mantenimiento Tractores",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Eduardo Yepez", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "tec-mant-tractores",
+    "parentId": "sup-mant-tractores",
+    "role": "Técnico de Mantenimiento 2",
+    "area": "Mantenimiento Tractores",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Federico Bravo Utrera", "status": "activo", "highlighted": false },
+      { "name": "Jose Luis Espejo", "status": "activo", "highlighted": false },
+      { "name": "Nermi Roel Martinez", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "aux-mant-tractores",
+    "parentId": "sup-mant-tractores",
+    "role": "Auxiliar de Mantenimiento",
+    "area": "Mantenimiento Tractores",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Alan Perez", "status": "activo", "highlighted": false },
+      { "name": "Israel Alcántara Moreno", "status": "activo", "highlighted": false },
+      { "name": "Francisco Acevedo", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "sold-tractores",
+    "parentId": "sup-mant-tractores",
+    "role": "Soldador",
+    "area": "Mantenimiento Tractores",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Carlos Cruz Ponce", "status": "activo", "highlighted": false },
+      { "name": "Israel Vela Carbajal", "status": "activo", "highlighted": false },
+      { "name": "Jose Luis Juarez Ojeda", "status": "activo", "highlighted": false },
+      { "name": "Ricardo Antonio Orea", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "elec-tractores",
+    "parentId": "sup-mant-tractores",
+    "role": "Eléctrico",
+    "area": "Mantenimiento Tractores",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Rey David Cancio", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "sup-mant-cosech",
+    "parentId": "coord-mant-agri",
+    "role": "Supervisor de Mantenimiento de Cosechadora",
+    "area": "Mantenimiento Cosechadora",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Tomas Meza Lira", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "tec-mant-cosech",
+    "parentId": "sup-mant-cosech",
+    "role": "Técnico de Mantenimiento",
+    "area": "Mantenimiento Cosechadora",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Agustín Villa Renteral", "status": "activo", "highlighted": false },
+      { "name": "Cesar Cortes Mancilla", "status": "activo", "highlighted": false },
+      { "name": "Eduardo Rojas Rivera", "status": "activo", "highlighted": false },
+      { "name": "Fernando Valerio R.", "status": "activo", "highlighted": false },
+      { "name": "Jose Luis Hernandez", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "aux-mant-cosech",
+    "parentId": "sup-mant-cosech",
+    "role": "Auxiliar de Mantenimiento",
+    "area": "Mantenimiento Cosechadora",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Leonardo Valerio García", "status": "activo", "highlighted": false },
+      { "name": "Mario Carrion Torres", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "sold-cosech",
+    "parentId": "sup-mant-cosech",
+    "role": "Soldador",
+    "area": "Mantenimiento Cosechadora",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Vacante", "status": "vacante", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "sup-tec-des",
+    "parentId": "ger-agri-mant",
+    "role": "Supervisor de Tecnología y Desarrollo",
+    "area": "Tecnología y Desarrollo",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Juan Carlos Garcia", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "lider-mip",
+    "parentId": "sup-tec-des",
+    "role": "Líder de MIP",
+    "area": "Tecnología y Desarrollo",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Gerardo Amador", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "aux-mip",
+    "parentId": "lider-mip",
+    "role": "Auxiliar",
+    "area": "Tecnología y Desarrollo",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [],
+    "groups": [
+      { "label": "Auxiliares", "count": 2, "type": "fijo" }
+    ]
+  },
+  {
+    "id": "lider-calidad",
+    "parentId": "sup-tec-des",
+    "role": "Líder de Calidad",
+    "area": "Tecnología y Desarrollo",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Vacante", "status": "vacante", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "aux-calidad",
+    "parentId": "lider-calidad",
+    "role": "Auxiliar",
+    "area": "Tecnología y Desarrollo",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [],
+    "groups": [
+      { "label": "Auxiliar", "count": 1, "type": "fijo" }
+    ]
+  },
+  {
+    "id": "sup-log-agri",
+    "parentId": "ger-agri-mant",
+    "role": "Supervisor de Logística Agrícola",
+    "area": "Logística Agrícola",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Wilber Ruiz", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "aux-log",
+    "parentId": "sup-log-agri",
+    "role": "Auxiliar de Logística",
+    "area": "Logística Agrícola",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Mercedes Lopez", "status": "activo", "highlighted": false },
+      { "name": "Yamilet León", "status": "activo", "highlighted": false },
+      { "name": "Jessica Franco", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  },
+  {
+    "id": "op-log",
+    "parentId": "sup-log-agri",
+    "role": "Operadores",
+    "area": "Logística Agrícola",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [],
+    "groups": [
+      { "label": "Lowboy", "count": 3, "type": "fijo" },
+      { "label": "Volteo", "count": 1, "type": "fijo" },
+      { "label": "Autobus", "count": 6, "type": "fijo" },
+      { "label": "Autobus Cosecha", "count": 2, "type": "fijo" },
+      { "label": "Grua", "count": 2, "type": "fijo" }
+    ]
+  },
+  {
+    "id": "campo-admin",
+    "parentId": "ger-agri-mant",
+    "role": "Campo Administrativo",
+    "area": "Administración UPCJ",
+    "company": "UPCJ",
+    "view": "UPCJ",
+    "isUpcjPosition": true,
+    "people": [
+      { "name": "Omar Cervantes", "status": "activo", "highlighted": false }
+    ],
+    "groups": []
+  }
+]
