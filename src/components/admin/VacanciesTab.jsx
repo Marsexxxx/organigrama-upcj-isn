@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
 import {
   AlertCircle,
   Briefcase,
@@ -166,9 +167,11 @@ export default function VacanciesTab({
 
   return (
     <div className="space-y-4">
-      <section className="flex flex-col gap-3 rounded-2xl border border-[#A7A9AC]/40 bg-white p-4 shadow-2xs sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-3 rounded-2xl border border-[#A7A9AC]/35 bg-white p-4 shadow-[0_2px_10px_-4px_rgba(0,58,112,0.08)] sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div>
-          <h1 className="text-lg font-bold text-black sm:text-xl">Mis Vacantes y Links</h1>
+          <h1 className="text-lg font-extrabold tracking-tight text-[#003A70] sm:text-xl">
+            Mis Vacantes y Links
+          </h1>
           <p className="mt-0.5 text-xs text-[#636466] sm:text-sm">
             {vacancies.length} {vacancies.length === 1 ? 'vacante configurada' : 'vacantes configuradas'}{' '}
             · <span className="font-semibold text-[#008F4C]">{activeCount} activas</span> ·{' '}
@@ -206,7 +209,7 @@ export default function VacanciesTab({
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#DB6B30]/10 text-[#DB6B30]">
             <AlertCircle className="h-6 w-6" />
           </div>
-          <h2 className="mt-3 text-base font-bold text-black">Error al cargar vacantes</h2>
+          <h2 className="mt-3 text-base font-bold text-[#003A70]">Error al cargar vacantes</h2>
           <p className="mt-1 text-sm text-[#636466]">{error}</p>
           <button
             type="button"
@@ -222,7 +225,7 @@ export default function VacanciesTab({
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#F5F6F7] text-[#636466]">
             <Briefcase className="h-6 w-6" />
           </div>
-          <h2 className="mt-3 text-base font-bold text-black">No hay vacantes creadas</h2>
+          <h2 className="mt-3 text-base font-bold text-[#003A70]">No hay vacantes creadas</h2>
           <p className="mt-1 text-sm text-[#636466]">
             Crea tu primera vacante de UPCJ para generar sus enlaces directos de postulación.
           </p>
@@ -249,10 +252,20 @@ export default function VacanciesTab({
             return (
               <article
                 key={vacancy.id}
-                className={`flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-2xs transition ${
-                  isActive ? 'border-[#A7A9AC]/45' : 'border-[#A7A9AC]/35 bg-[#F5F6F7]/40 opacity-90'
+                className={`relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-white p-5 pt-6 shadow-[0_2px_12px_-4px_rgba(0,58,112,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-14px_rgba(0,58,112,0.2)] ${
+                  isActive
+                    ? 'border-[#A7A9AC]/35 hover:border-[#008F4C]/40'
+                    : 'border-[#A7A9AC]/35 bg-[#F5F6F7]/45 opacity-90'
                 }`}
               >
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 top-0 h-1 ${
+                    isActive
+                      ? 'bg-gradient-to-r from-[#008F4C] via-[#7EC34A] to-[#BCD853]'
+                      : 'bg-[#A7A9AC]'
+                  }`}
+                />
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
@@ -272,7 +285,7 @@ export default function VacanciesTab({
                           </span>
                         )}
                       </div>
-                      <h2 className="mt-2 text-base font-bold leading-snug text-black sm:text-lg">
+                      <h2 className="mt-2 text-base font-extrabold leading-snug tracking-tight text-[#003A70] sm:text-lg">
                         {vacancy.title}
                       </h2>
                     </div>
@@ -326,7 +339,7 @@ export default function VacanciesTab({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex min-w-0 items-center gap-1.5">
                         <Link2 className="h-3.5 w-3.5 shrink-0 text-[#008F4C]" />
-                        <span className="text-xs font-bold text-black">Enlaces para publicar</span>
+                        <span className="text-xs font-bold text-[#003A70]">Enlaces para publicar</span>
                       </div>
                       <a
                         href={formPath}
@@ -439,17 +452,19 @@ export default function VacanciesTab({
         </div>
       )}
 
-      {editorState && (
-        <VacancyEditorModal
-          key={editorState.key}
-          mode={editorState.mode}
-          initialVacancy={editorState.vacancy}
-          existingVacancies={vacancies}
-          nextPriority={nextPriority}
-          onClose={() => setEditorState(null)}
-          onSave={onSaveVacancy}
-        />
-      )}
+      <AnimatePresence>
+        {editorState && (
+          <VacancyEditorModal
+            key={editorState.key}
+            mode={editorState.mode}
+            initialVacancy={editorState.vacancy}
+            existingVacancies={vacancies}
+            nextPriority={nextPriority}
+            onClose={() => setEditorState(null)}
+            onSave={onSaveVacancy}
+          />
+        )}
+      </AnimatePresence>
     </div>
   )
 }

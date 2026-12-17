@@ -22,7 +22,7 @@ export default function QuestionBuilder({
     <section className="space-y-4">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h3 className="text-sm font-bold text-black sm:text-base">
+          <h3 className="text-sm font-bold text-[#003A70] sm:text-base">
             Preguntas y reglas de filtro ({questions.length})
           </h3>
           <p className="text-xs text-[#636466]">
@@ -69,7 +69,7 @@ export default function QuestionBuilder({
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center rounded-lg bg-black px-2.5 py-1 text-[11px] font-bold text-white tabular-nums">
+                    <span className="inline-flex items-center rounded-lg bg-[#003A70] px-2.5 py-1 text-[11px] font-bold text-white tabular-nums">
                       Pregunta {qIndex + 1}
                     </span>
 

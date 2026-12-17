@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
-import { AlertCircle, Lock } from 'lucide-react'
+import { AnimatePresence, motion, useAnimationControls } from 'framer-motion'
+import { AlertCircle, Lock, ShieldCheck } from 'lucide-react'
 import BrandHeader from '../components/BrandHeader'
+import BrandLogo from '../components/BrandLogo'
 import AdminHeader from '../components/admin/AdminHeader'
 import CandidatesTab from '../components/admin/CandidatesTab'
 import SheetsConfigTab from '../components/admin/SheetsConfigTab'
@@ -57,7 +59,7 @@ function AuthenticatedAdmin({ onLogout }) {
   }, [])
 
   useEffect(() => {
-    document.title = 'Administrador de Pre-Filtro y Candidatos — ASR Group (UPCJ)'
+    document.title = 'UPCJ | ASR Group — Reclutamiento'
     let isCancelled = false
 
     async function loadInitialData() {
@@ -214,12 +216,20 @@ export default function AdminDashboard() {
   const [isAuthenticated, setIsAuthenticated] = useState(readInitialAuthState)
   const [pin, setPin] = useState('')
   const [error, setError] = useState('')
+  const cardControls = useAnimationControls()
 
   useEffect(() => {
     if (!isAuthenticated) {
-      document.title = 'Acceso Administrador — ASR Group (UPCJ)'
+      document.title = 'Acceso Administrador — UPCJ | ASR Group'
     }
   }, [isAuthenticated])
+
+  function triggerShake() {
+    void cardControls.start({
+      x: [0, -10, 10, -8, 8, -4, 4, 0],
+      transition: { duration: 0.42, ease: 'easeInOut' },
+    })
+  }
 
   function handleLogin(event) {
     event.preventDefault()
@@ -227,11 +237,13 @@ export default function AdminDashboard() {
 
     if (!enteredPin) {
       setError('Ingresa el PIN de acceso.')
+      triggerShake()
       return
     }
 
     if (enteredPin !== getExpectedPin()) {
       setError('PIN incorrecto. Verifica e inténtalo de nuevo.')
+      triggerShake()
       return
     }
 
@@ -264,68 +276,100 @@ export default function AdminDashboard() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F5F6F7] text-black">
-      <BrandHeader
-        maxWidthClass="max-w-5xl"
-        title="ASR Group — Unión de Productores de Caña de Joachín (UPCJ)"
-        subtitle="Administrador de Pre-Filtro y Candidatos"
-      />
+      <BrandHeader maxWidthClass="max-w-5xl" subtitle="SISTEMA DE PRE-FILTRO" />
 
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-10">
-        <div className="rounded-2xl border border-[#A7A9AC]/45 bg-white p-6 shadow-xs sm:p-7">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#008F4C]/10 text-[#008F4C]">
-            <Lock className="h-6 w-6" />
-          </div>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <motion.div
+            animate={cardControls}
+            className="overflow-hidden rounded-2xl border border-[#A7A9AC]/30 bg-white shadow-[0_18px_44px_-18px_rgba(0,58,112,0.18)]"
+          >
+            <div className="h-1 w-full bg-gradient-to-r from-[#BCD853] via-[#7EC34A] to-[#008F4C]" />
+            <div className="p-6 sm:p-8">
+              <div className="flex flex-col items-center">
+                <div className="flex items-center justify-center rounded-2xl border border-[#A7A9AC]/25 bg-[#F5F6F7]/70 px-4 py-3">
+                  <BrandLogo imgClassName="h-11 w-auto object-contain" fallbackClassName="h-11 w-11" />
+                </div>
 
-          <div className="mt-4 text-center">
-            <h1 className="text-xl font-bold text-black">Panel de Administración</h1>
-            <p className="mt-1 text-sm text-[#636466]">
-              Acceso exclusivo para el equipo de Reclutamiento UPCJ (ASR Group).
-            </p>
-          </div>
-
-          <form onSubmit={handleLogin} className="mt-6 space-y-4">
-            <div>
-              <label htmlFor="admin-pin" className="block text-sm font-semibold text-black">
-                PIN de acceso
-              </label>
-              <input
-                id="admin-pin"
-                type="password"
-                inputMode="numeric"
-                autoComplete="current-password"
-                placeholder="Ingresa tu PIN"
-                value={pin}
-                onChange={(event) => {
-                  setPin(event.target.value)
-                  if (error) setError('')
-                }}
-                aria-invalid={Boolean(error)}
-                className={`mt-1.5 block min-h-[48px] w-full rounded-xl border bg-white px-3.5 text-center text-base tracking-[0.25em] text-black placeholder:tracking-normal placeholder:text-[#A7A9AC] transition focus:outline-none focus:ring-2 ${
-                  error
-                    ? 'border-[#DB6B30] focus:border-[#DB6B30] focus:ring-[#DB6B30]/20'
-                    : 'border-[#A7A9AC]/70 focus:border-[#008F4C] focus:ring-[#008F4C]/20'
-                }`}
-              />
-            </div>
-
-            {error && (
-              <div
-                role="alert"
-                className="flex items-center gap-2 rounded-xl border border-[#DB6B30]/45 bg-[#DB6B30]/10 px-3 py-2.5 text-xs font-medium text-[#DB6B30]"
-              >
-                <AlertCircle className="h-4 w-4 shrink-0" />
-                <span>{error}</span>
+                <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#A4DBE8]/70 bg-[#A4DBE8]/20 px-3 py-1 text-[10px] font-bold tracking-[0.12em] text-[#003A70] uppercase">
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#008F4C]" />
+                  <span>Acceso privado • UPCJ</span>
+                </span>
               </div>
-            )}
 
-            <button
-              type="submit"
-              className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#008F4C] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#719949] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#008F4C] focus-visible:ring-offset-2"
-            >
-              Ingresar al panel
-            </button>
-          </form>
-        </div>
+              <div className="mt-3.5 text-center">
+                <h1 className="text-xl font-extrabold tracking-tight text-[#003A70] sm:text-2xl">
+                  Panel de Administración
+                </h1>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#636466]">
+                  Uso exclusivo para el equipo de Reclutamiento UPCJ (ASR Group).
+                </p>
+              </div>
+
+              <form onSubmit={handleLogin} className="mt-6 space-y-4">
+                <div>
+                  <label htmlFor="admin-pin" className="block text-sm font-semibold text-[#003A70]">
+                    PIN de acceso
+                  </label>
+                  <div className="group relative mt-1.5">
+                    <Lock
+                      className={`pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 transition-colors ${
+                        error ? 'text-[#DB6B30]' : 'text-[#636466] group-focus-within:text-[#008F4C]'
+                      }`}
+                    />
+                    <input
+                      id="admin-pin"
+                      type="password"
+                      inputMode="numeric"
+                      autoComplete="current-password"
+                      placeholder="Ingresa tu PIN"
+                      value={pin}
+                      onChange={(event) => {
+                        setPin(event.target.value)
+                        if (error) setError('')
+                      }}
+                      aria-invalid={Boolean(error)}
+                      className={`block min-h-[50px] w-full rounded-xl border-2 bg-white px-10 text-center text-base font-semibold tracking-[0.28em] text-[#003A70] placeholder:font-normal placeholder:tracking-normal placeholder:text-[#A7A9AC] transition-all focus:outline-none focus:ring-4 ${
+                        error
+                          ? 'border-[#DB6B30] focus:border-[#DB6B30] focus:ring-[#DB6B30]/15'
+                          : 'border-[#A7A9AC]/45 hover:border-[#A7A9AC]/80 focus:border-[#008F4C] focus:ring-[#008F4C]/15'
+                      }`}
+                    />
+                  </div>
+                </div>
+
+                <AnimatePresence initial={false}>
+                  {error && (
+                    <motion.div
+                      role="alert"
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.16 }}
+                      className="flex items-center gap-2 rounded-xl border border-[#DB6B30]/45 bg-[#DB6B30]/10 px-3.5 py-2.5 text-xs font-semibold text-[#DB6B30]"
+                    >
+                      <AlertCircle className="h-4 w-4 shrink-0" />
+                      <span>{error}</span>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                <motion.button
+                  type="submit"
+                  whileHover={{ scale: 1.01 }}
+                  whileTap={{ scale: 0.99 }}
+                  className="inline-flex min-h-[50px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#008F4C] px-4 py-3 text-sm font-bold text-white shadow-[0_10px_22px_-10px_rgba(0,143,76,0.55)] transition-colors hover:bg-[#719949] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#008F4C] focus-visible:ring-offset-2"
+                >
+                  Ingresar al panel
+                </motion.button>
+              </form>
+            </div>
+          </motion.div>
+        </motion.div>
       </main>
     </div>
   )

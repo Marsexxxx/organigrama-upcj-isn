@@ -1,26 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
-import {
-  AlertCircle,
-  Banknote,
-  CalendarOff,
-  Loader2,
-  MapPin,
-  MessageCircle,
-  Navigation,
-  RefreshCw,
-  ShieldCheck,
-} from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { AlertCircle, CalendarOff, Loader2, MessageCircle, RefreshCw } from 'lucide-react'
 import { useParams, useSearchParams } from 'react-router-dom'
 import BrandFooter from '../components/BrandFooter'
 import BrandHeader from '../components/BrandHeader'
-import CompanyBadge from '../components/CompanyBadge'
 import BasicInfoStep from '../components/vacancy/BasicInfoStep'
 import ResultStep from '../components/vacancy/ResultStep'
 import ScreeningStep from '../components/vacancy/ScreeningStep'
 import StepProgress from '../components/vacancy/StepProgress'
+import VacancyHero from '../components/vacancy/VacancyHero'
 import { getVacancyBySlug, submitApplication } from '../services/recruitmentService'
 import {
   CORPORATE_CONTACTS,
+  isValidAge,
+  isValidPhone,
   normalizeChannel,
   sanitizePhone,
   validateBasicInfo,
@@ -34,6 +27,23 @@ const INITIAL_BASIC_INFO = {
   edad: '',
 }
 
+const STEP_VARIANTS = {
+  enter: (direction) => ({
+    x: direction > 0 ? 32 : -32,
+    opacity: 0,
+  }),
+  center: {
+    x: 0,
+    opacity: 1,
+  },
+  exit: (direction) => ({
+    x: direction > 0 ? -32 : 32,
+    opacity: 0,
+  }),
+}
+
+const EASE_OUT = [0.22, 1, 0.36, 1]
+
 export default function VacancyForm() {
   const { slug } = useParams()
   const [searchParams] = useSearchParams()
@@ -44,7 +54,7 @@ export default function VacancyForm() {
   const [loadError, setLoadError] = useState('')
   const [reloadKey, setReloadKey] = useState(0)
 
-  const [step, setStep] = useState(1)
+  const [stepState, setStepState] = useState({ step: 1, direction: 1 })
   const [basicInfo, setBasicInfo] = useState(INITIAL_BASIC_INFO)
   const [basicErrors, setBasicErrors] = useState({})
   const [answers, setAnswers] = useState({})
@@ -54,6 +64,7 @@ export default function VacancyForm() {
   const [submissionResult, setSubmissionResult] = useState(null)
 
   const submitLockRef = useRef(false)
+  const { step, direction } = stepState
 
   useEffect(() => {
     let isCancelled = false
@@ -83,10 +94,10 @@ export default function VacancyForm() {
 
   useEffect(() => {
     if (vacancy?.active !== false && vacancy?.title) {
-      document.title = `${vacancy.title} — ASR Group (UPCJ)`
+      document.title = `${vacancy.title} — UPCJ | ASR Group`
       return
     }
-    document.title = 'Convocatoria — ASR Group (UPCJ)'
+    document.title = 'UPCJ | ASR Group — Reclutamiento'
   }, [vacancy])
 
   function handleRetryLoad() {
@@ -119,7 +130,7 @@ export default function VacancyForm() {
     }
 
     setBasicErrors({})
-    setStep(2)
+    setStepState({ step: 2, direction: 1 })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -131,7 +142,8 @@ export default function VacancyForm() {
   }
 
   function handleBackToBasicInfo() {
-    setStep(1)
+    if (isSubmitting) return
+    setStepState({ step: 1, direction: -1 })
     setShowScreeningValidation(false)
     setSubmitError('')
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -177,7 +189,7 @@ export default function VacancyForm() {
 
       await submitApplication(applicationData)
       setSubmissionResult(evaluation)
-      setStep(3)
+      setStepState({ step: 3, direction: 1 })
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (error) {
       setSubmitError(
@@ -192,144 +204,206 @@ export default function VacancyForm() {
 
   const questions = Array.isArray(vacancy?.questions) ? vacancy.questions : []
   const isUnavailable = !vacancy || vacancy.active === false
+  const heroVariant = isLoading
+    ? 'loading'
+    : loadError
+      ? 'error'
+      : isUnavailable
+        ? 'unavailable'
+        : 'active'
+
+  const completedBasicFields = [
+    String(basicInfo.nombreCompleto ?? '').trim().length >= 3,
+    isValidPhone(basicInfo.telefono),
+    String(basicInfo.municipio ?? '').trim().length >= 2,
+    isValidAge(basicInfo.edad),
+  ].filter(Boolean).length
+
+  const answeredQuestionsCount = questions.filter((question) => {
+    const value = answers[question.id]
+    return value !== undefined && value !== null && value !== ''
+  }).length
+
+  const totalUnits = 4 + questions.length
+  const completedUnits = completedBasicFields + answeredQuestionsCount
+  const liveProgressPercent =
+    step === 3
+      ? 100
+      : Math.min(
+          questions.length === 0 ? 80 : 95,
+          Math.max(step === 2 ? 40 : 12, Math.round((completedUnits / totalUnits) * 100))
+        )
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F5F6F7] text-black">
-      <BrandHeader
-        maxWidthClass="max-w-2xl"
-        title="ASR Group — Unión de Productores de Caña de Joachín (UPCJ)"
-        subtitle="Formulario de pre-filtro y postulación"
-      />
+      <BrandHeader maxWidthClass="max-w-4xl" subtitle="POSTULACIÓN DIRECTA" />
 
-      <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-5 sm:py-7">
+      <VacancyHero vacancy={vacancy} variant={heroVariant} />
+
+      <main className="relative z-20 mx-auto w-full max-w-2xl flex-1 px-4 pb-12 sm:pb-16">
         {isLoading ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#A7A9AC]/40 bg-white px-6 py-14 text-center shadow-xs">
-            <Loader2 className="h-8 w-8 animate-spin text-[#008F4C]" />
-            <p className="mt-3 text-sm font-medium text-[#636466]">Cargando convocatoria...</p>
-          </div>
-        ) : loadError ? (
-          <div className="rounded-2xl border border-[#DB6B30]/40 bg-white p-6 text-center shadow-xs sm:p-8">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#DB6B30]/10 text-[#DB6B30]">
-              <AlertCircle className="h-6 w-6" />
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: EASE_OUT }}
+            className="-mt-10 flex flex-col items-center justify-center rounded-2xl border border-[#A7A9AC]/25 bg-white px-6 py-16 text-center shadow-[0_16px_42px_-16px_rgba(0,58,112,0.18)] sm:-mt-12"
+          >
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D9EA9A]/50 text-[#008F4C]">
+              <Loader2 className="h-6 w-6 animate-spin" />
             </div>
-            <h1 className="mt-3 text-lg font-bold text-black">Error al cargar</h1>
-            <p className="mt-1 text-sm text-[#636466]">{loadError}</p>
-            <button
+            <p className="mt-4 text-sm font-semibold text-[#003A70]">
+              Preparando tu formulario de postulación...
+            </p>
+            <p className="mt-1 text-xs text-[#636466]">Solo tomará un momento.</p>
+          </motion.div>
+        ) : loadError ? (
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: EASE_OUT }}
+            className="-mt-10 rounded-2xl border border-[#DB6B30]/35 bg-white p-6 text-center shadow-[0_16px_42px_-16px_rgba(0,58,112,0.18)] sm:-mt-12 sm:p-9"
+          >
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DB6B30]/10 text-[#DB6B30]">
+              <AlertCircle className="h-7 w-7" />
+            </div>
+            <h2 className="mt-4 text-lg font-extrabold text-[#003A70] sm:text-xl">
+              Error al cargar
+            </h2>
+            <p className="mx-auto mt-1.5 max-w-md text-sm text-[#636466]">{loadError}</p>
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.985 }}
               onClick={handleRetryLoad}
-              className="mt-5 inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#008F4C] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#719949]"
+              className="mt-6 inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#008F4C] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#719949]"
             >
               <RefreshCw className="h-4 w-4" />
               <span>Reintentar</span>
-            </button>
-          </div>
+            </motion.button>
+          </motion.div>
         ) : isUnavailable ? (
-          <div className="rounded-2xl border border-[#A7A9AC]/40 bg-white p-6 text-center shadow-xs sm:p-10">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F5F6F7] text-[#636466]">
-              <CalendarOff className="h-7 w-7" />
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: EASE_OUT }}
+            className="-mt-10 overflow-hidden rounded-2xl border border-[#A7A9AC]/25 bg-white shadow-[0_16px_42px_-16px_rgba(0,58,112,0.18)] sm:-mt-12"
+          >
+            <div className="h-1 w-full bg-gradient-to-r from-[#003A70] via-[#A4DBE8] to-[#7EC34A]" />
+            <div className="p-6 text-center sm:p-10">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#003A70]/8 text-[#003A70]">
+                <CalendarOff className="h-8 w-8" strokeWidth={1.9} />
+              </div>
+              <h2 className="mt-4 text-lg font-extrabold leading-snug text-[#003A70] sm:text-xl">
+                Esta convocatoria no se encuentra activa actualmente
+              </h2>
+              <p className="mx-auto mt-2.5 max-w-md text-sm leading-relaxed text-[#636466]">
+                Es posible que el proceso haya concluido o esté en pausa temporal. Si deseas
+                conocer las vacantes vigentes en UPCJ (ASR Group), comunícate con nuestro equipo de
+                reclutamiento.
+              </p>
+              <motion.a
+                href={`${CORPORATE_CONTACTS.whatsappUrl}?text=${encodeURIComponent(
+                  'Hola, equipo de Reclutamiento UPCJ (ASR Group). Quisiera consultar información sobre convocatorias vigentes.'
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.985 }}
+                className="mt-6 inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-[#008F4C] px-5 py-3 text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(0,143,76,0.55)] transition-colors hover:bg-[#719949] sm:w-auto"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0" />
+                <span>Consultar vacantes por WhatsApp ({CORPORATE_CONTACTS.whatsappDisplay})</span>
+              </motion.a>
             </div>
-            <h1 className="mt-4 text-lg font-bold text-black sm:text-xl">
-              Esta convocatoria no se encuentra disponible actualmente
-            </h1>
-            <p className="mx-auto mt-2.5 max-w-md text-sm leading-relaxed text-[#636466]">
-              Si deseas información sobre los procesos activos de reclutamiento en UPCJ (ASR Group),
-              comunícate directamente por WhatsApp con nuestro equipo.
-            </p>
-            <a
-              href={`${CORPORATE_CONTACTS.whatsappUrl}?text=${encodeURIComponent(
-                'Hola, equipo de Reclutamiento UPCJ (ASR Group). Quisiera consultar información sobre convocatorias vigentes.'
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#008F4C] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#719949] sm:w-auto"
-            >
-              <MessageCircle className="h-4 w-4 shrink-0" />
-              <span>Escribir por WhatsApp ({CORPORATE_CONTACTS.whatsappDisplay})</span>
-            </a>
-          </div>
+          </motion.div>
         ) : (
-          <div className="space-y-4">
-            <section className="rounded-2xl border border-[#A7A9AC]/40 bg-white p-5 shadow-xs">
-              <div className="flex flex-wrap items-center gap-2">
-                <CompanyBadge label="UPCJ" />
-                {vacancy.category && (
-                  <span className="rounded-md bg-[#F5F6F7] px-2 py-0.5 text-[11px] font-medium text-[#636466]">
-                    {vacancy.category}
-                  </span>
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.44, delay: 0.1, ease: EASE_OUT }}
+            className="-mt-10 overflow-hidden rounded-2xl border border-[#A7A9AC]/25 bg-white shadow-[0_18px_46px_-18px_rgba(0,58,112,0.2)] sm:-mt-12"
+          >
+            <StepProgress
+              currentStep={step}
+              progressPercent={liveProgressPercent}
+              canNavigateBack={!isSubmitting && step === 2}
+              onSelectStep={(targetStep) => {
+                if (targetStep === 1 && step === 2) {
+                  handleBackToBasicInfo()
+                } else if (targetStep === 2 && step === 1) {
+                  handleNextFromBasicInfo()
+                }
+              }}
+            />
+
+            <div className="overflow-x-hidden">
+              <AnimatePresence mode="wait" custom={direction} initial={false}>
+                {step === 1 && (
+                  <motion.div
+                    key="step-1"
+                    custom={direction}
+                    variants={STEP_VARIANTS}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.24, ease: EASE_OUT }}
+                  >
+                    <BasicInfoStep
+                      values={basicInfo}
+                      errors={basicErrors}
+                      onChange={handleBasicInfoChange}
+                      onNext={handleNextFromBasicInfo}
+                    />
+                  </motion.div>
                 )}
-              </div>
 
-              <h1 className="mt-2.5 text-xl font-bold leading-snug text-black sm:text-2xl">
-                {vacancy.title}
-              </h1>
-
-              <div className="mt-3 space-y-2 text-sm text-[#636466]">
-                {vacancy.location && (
-                  <p className="flex items-start gap-2">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#636466]" />
-                    <span>{vacancy.location}</span>
-                  </p>
+                {step === 2 && (
+                  <motion.div
+                    key="step-2"
+                    custom={direction}
+                    variants={STEP_VARIANTS}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.24, ease: EASE_OUT }}
+                  >
+                    <ScreeningStep
+                      questions={questions}
+                      answers={answers}
+                      showValidation={showScreeningValidation}
+                      submitError={submitError}
+                      isSubmitting={isSubmitting}
+                      onSelectAnswer={handleSelectAnswer}
+                      onBack={handleBackToBasicInfo}
+                      onSubmit={handleSubmitApplication}
+                    />
+                  </motion.div>
                 )}
 
-                {vacancy.zones && (
-                  <p className="flex items-start gap-2">
-                    <Navigation className="mt-0.5 h-4 w-4 shrink-0 text-[#636466]" />
-                    <span>Zonas: {vacancy.zones}</span>
-                  </p>
+                {step === 3 && submissionResult && (
+                  <motion.div
+                    key="step-3"
+                    custom={direction}
+                    variants={STEP_VARIANTS}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.28, ease: EASE_OUT }}
+                  >
+                    <ResultStep
+                      vacancy={vacancy}
+                      applicant={basicInfo}
+                      resultado={submissionResult.resultado}
+                    />
+                  </motion.div>
                 )}
-
-                {vacancy.showSalary === true && vacancy.salarySummary && (
-                  <p className="flex items-start gap-2 font-semibold text-black">
-                    <Banknote className="mt-0.5 h-4 w-4 shrink-0 text-[#008F4C]" />
-                    <span>{vacancy.salarySummary}</span>
-                  </p>
-                )}
-
-                {vacancy.benefitsSummary && (
-                  <p className="flex items-start gap-2">
-                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#719949]" />
-                    <span>{vacancy.benefitsSummary}</span>
-                  </p>
-                )}
-              </div>
-            </section>
-
-            <StepProgress currentStep={step} />
-
-            {step === 1 && (
-              <BasicInfoStep
-                values={basicInfo}
-                errors={basicErrors}
-                onChange={handleBasicInfoChange}
-                onNext={handleNextFromBasicInfo}
-              />
-            )}
-
-            {step === 2 && (
-              <ScreeningStep
-                questions={questions}
-                answers={answers}
-                showValidation={showScreeningValidation}
-                submitError={submitError}
-                isSubmitting={isSubmitting}
-                onSelectAnswer={handleSelectAnswer}
-                onBack={handleBackToBasicInfo}
-                onSubmit={handleSubmitApplication}
-              />
-            )}
-
-            {step === 3 && submissionResult && (
-              <ResultStep
-                vacancy={vacancy}
-                applicant={basicInfo}
-                resultado={submissionResult.resultado}
-              />
-            )}
-          </div>
+              </AnimatePresence>
+            </div>
+          </motion.div>
         )}
       </main>
 
-      <BrandFooter maxWidthClass="max-w-2xl" />
+      <BrandFooter maxWidthClass="max-w-4xl" />
     </div>
   )
 }

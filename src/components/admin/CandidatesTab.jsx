@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
 import {
   AlertCircle,
   Download,
@@ -228,35 +229,35 @@ export default function CandidatesTab({
     {
       label: 'Total postulados',
       value: kpis.total,
-      borderClass: 'border-[#A7A9AC]/45',
-      barClass: 'bg-black',
-      valueClass: 'text-black',
+      borderClass: 'border-[#003A70]/25 hover:border-[#003A70]/50',
+      barClass: 'bg-[#003A70]',
+      valueClass: 'text-[#003A70]',
     },
     {
       label: 'APTOS',
       value: kpis.aptos,
-      borderClass: 'border-[#008F4C]/35',
+      borderClass: 'border-[#008F4C]/30 hover:border-[#008F4C]/55',
       barClass: 'bg-[#008F4C]',
       valueClass: 'text-[#008F4C]',
     },
     {
       label: 'Por Revisar',
       value: kpis.revisar,
-      borderClass: 'border-[#FFDD09]',
+      borderClass: 'border-[#FFDD09]/85 hover:border-[#FFDD09]',
       barClass: 'bg-[#FFDD09]',
-      valueClass: 'text-black',
+      valueClass: 'text-[#003A70]',
     },
     {
       label: 'No Aptos',
       value: kpis.noAptos,
-      borderClass: 'border-[#DB6B30]/40',
+      borderClass: 'border-[#DB6B30]/35 hover:border-[#DB6B30]/60',
       barClass: 'bg-[#DB6B30]',
       valueClass: 'text-[#DB6B30]',
     },
     {
       label: 'Contratados',
       value: kpis.contratados,
-      borderClass: 'border-[#7EC34A]/60',
+      borderClass: 'border-[#7EC34A]/55 hover:border-[#7EC34A]',
       barClass: 'bg-[#7EC34A]',
       valueClass: 'text-[#719949]',
     },
@@ -268,18 +269,18 @@ export default function CandidatesTab({
         {kpiCards.map((card) => (
           <div
             key={card.label}
-            className={`relative overflow-hidden rounded-2xl border bg-white px-4 py-3.5 shadow-2xs ${card.borderClass}`}
+            className={`relative overflow-hidden rounded-2xl border bg-white px-4 py-4 shadow-[0_2px_10px_-4px_rgba(0,58,112,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-12px_rgba(0,58,112,0.2)] ${card.borderClass}`}
           >
             <span className={`absolute inset-x-0 top-0 h-1 ${card.barClass}`} />
             <p className="text-xs font-semibold text-[#636466]">{card.label}</p>
-            <p className={`mt-1 text-2xl font-bold tabular-nums leading-tight ${card.valueClass}`}>
+            <p className={`mt-1 text-2xl font-extrabold tabular-nums leading-tight sm:text-[1.7rem] ${card.valueClass}`}>
               {isLoading ? '—' : card.value}
             </p>
           </div>
         ))}
       </section>
 
-      <section className="rounded-2xl border border-[#A7A9AC]/40 bg-white p-4 shadow-2xs">
+      <section className="rounded-2xl border border-[#A7A9AC]/35 bg-white p-4 shadow-[0_2px_10px_-4px_rgba(0,58,112,0.08)]">
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -421,8 +422,8 @@ export default function CandidatesTab({
 
         <div className="mt-3 flex items-center justify-between text-xs text-[#636466]">
           <p className="tabular-nums">
-            Mostrando <span className="font-bold text-black">{filteredApplications.length}</span> de{' '}
-            <span className="font-bold text-black">{applications.length}</span> candidatos
+            Mostrando <span className="font-bold text-[#003A70]">{filteredApplications.length}</span> de{' '}
+            <span className="font-bold text-[#003A70]">{applications.length}</span> candidatos
           </p>
         </div>
       </section>
@@ -449,7 +450,7 @@ export default function CandidatesTab({
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#DB6B30]/10 text-[#DB6B30]">
             <AlertCircle className="h-6 w-6" />
           </div>
-          <h2 className="mt-3 text-base font-bold text-black">Error al cargar candidatos</h2>
+          <h2 className="mt-3 text-base font-bold text-[#003A70]">Error al cargar candidatos</h2>
           <p className="mt-1 text-sm text-[#636466]">{error}</p>
           {onRetry && (
             <button
@@ -467,7 +468,7 @@ export default function CandidatesTab({
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#F5F6F7] text-[#636466]">
             <Users className="h-6 w-6" />
           </div>
-          <h2 className="mt-3 text-base font-bold text-black">
+          <h2 className="mt-3 text-base font-bold text-[#003A70]">
             {applications.length === 0
               ? 'Aún no hay postulaciones registradas'
               : 'No se encontraron candidatos con esos filtros'}
@@ -490,10 +491,10 @@ export default function CandidatesTab({
         </div>
       ) : (
         <>
-          <div className="hidden overflow-hidden rounded-2xl border border-[#A7A9AC]/40 bg-white shadow-2xs lg:block">
+          <div className="hidden overflow-hidden rounded-2xl border border-[#A7A9AC]/35 bg-white shadow-[0_2px_12px_-4px_rgba(0,58,112,0.08)] lg:block">
             <div className="overflow-x-auto">
               <table className="min-w-full divide-y divide-[#A7A9AC]/30 text-left text-sm">
-                <thead className="bg-[#F5F6F7] text-[11px] font-bold tracking-wide text-[#636466] uppercase">
+                <thead className="bg-[#F5F6F7] text-[11px] font-bold tracking-wide text-[#003A70]/80 uppercase">
                   <tr>
                     <th scope="col" className="px-4 py-3">
                       Resultado
@@ -546,7 +547,7 @@ export default function CandidatesTab({
                         </td>
 
                         <td className="max-w-xs px-4 py-3.5 align-top">
-                          <p className="line-clamp-2 text-xs font-semibold leading-snug text-black">
+                          <p className="line-clamp-2 text-xs font-bold leading-snug text-[#003A70]">
                             {app.vacancyTitle || 'Vacante'}
                           </p>
                           <span className="mt-1 inline-flex rounded-md bg-[#F5F6F7] px-2 py-0.5 text-[11px] font-medium text-[#636466]">
@@ -640,7 +641,7 @@ export default function CandidatesTab({
                   <h3 className="mt-2.5 text-base font-bold text-black">
                     {app.nombreCompleto || 'Sin nombre'}
                   </h3>
-                  <p className="mt-0.5 text-xs font-medium text-[#636466]">
+                  <p className="mt-0.5 text-xs font-bold text-[#003A70]">
                     {app.vacancyTitle || 'Vacante'}
                   </p>
 
@@ -712,17 +713,19 @@ export default function CandidatesTab({
         </>
       )}
 
-      {selectedCandidate && (
-        <CandidateDrawer
-          key={selectedCandidate.id}
-          application={selectedCandidate}
-          onClose={() => setSelectedCandidateId(null)}
-          onUpdateStage={handleStageChange}
-          onUpdateNotes={onUpdateNotes}
-          onDelete={handleDelete}
-          isUpdatingStage={Boolean(updatingStageMap[selectedCandidate.id])}
-        />
-      )}
+      <AnimatePresence>
+        {selectedCandidate && (
+          <CandidateDrawer
+            key={selectedCandidate.id}
+            application={selectedCandidate}
+            onClose={() => setSelectedCandidateId(null)}
+            onUpdateStage={handleStageChange}
+            onUpdateNotes={onUpdateNotes}
+            onDelete={handleDelete}
+            isUpdatingStage={Boolean(updatingStageMap[selectedCandidate.id])}
+          />
+        )}
+      </AnimatePresence>
     </div>
   )
 }

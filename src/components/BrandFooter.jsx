@@ -1,55 +1,29 @@
-import { MessageCircle, Phone } from 'lucide-react'
-import { CORPORATE_CONTACTS } from '../utils/formHelpers'
+import BrandLogo from './BrandLogo'
 
-export default function BrandFooter({ maxWidthClass = 'max-w-2xl' }) {
+export default function BrandFooter({ maxWidthClass = 'max-w-4xl' }) {
   return (
-    <footer className="mt-auto border-t border-[#A7A9AC]/35 bg-white">
+    <footer className="mt-auto border-t-[3px] border-[#FFDD09] bg-[#003A70] text-white">
       <div
-        className={`mx-auto flex w-full ${maxWidthClass} flex-col gap-3 px-4 py-5 text-xs text-[#636466] sm:flex-row sm:items-center sm:justify-between`}
+        className={`mx-auto flex w-full ${maxWidthClass} flex-col gap-5 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between`}
       >
-        <div>
-          <p className="font-semibold text-black">Atención a candidatos UPCJ</p>
-          <p className="mt-0.5 text-[#636466]">
-            Unión de Productores de Caña de Joachín — ASR Group
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-2 sm:items-end">
-          <a
-            href={CORPORATE_CONTACTS.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-fit items-center gap-1.5 font-medium text-[#008F4C] transition hover:text-[#719949] hover:underline"
-          >
-            <MessageCircle className="h-3.5 w-3.5 shrink-0" />
-            <span>WhatsApp y llamadas: {CORPORATE_CONTACTS.whatsappDisplay}</span>
-          </a>
-
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="inline-flex items-center gap-1 text-[#636466]">
-              <Phone className="h-3.5 w-3.5 shrink-0" />
-              <span>Solo llamadas:</span>
-            </span>
-            {CORPORATE_CONTACTS.callPhones.map((phone, index) => {
-              const telHref = `tel:${phone.replace(/\s+/g, '')}`
-              return (
-                <span key={phone} className="inline-flex items-center gap-2">
-                  <a
-                    href={telHref}
-                    className="font-medium text-[#636466] transition hover:text-black hover:underline"
-                  >
-                    {phone}
-                  </a>
-                  {index < CORPORATE_CONTACTS.callPhones.length - 1 && (
-                    <span className="text-[#A7A9AC]" aria-hidden="true">
-                      /
-                    </span>
-                  )}
-                </span>
-              )
-            })}
+        <div className="flex items-start gap-3.5">
+          <div className="flex shrink-0 items-center justify-center rounded-xl bg-white px-2.5 py-2 shadow-sm">
+            <BrandLogo imgClassName="h-8 w-auto object-contain" fallbackClassName="h-8 w-8" />
+          </div>
+          <div className="min-w-0">
+            <p className="flex flex-wrap items-baseline gap-x-1.5 text-base leading-tight tracking-tight">
+              <span className="font-extrabold text-white">UPCJ</span>
+              <span className="font-bold text-[#FFDD09]">| ASR Group</span>
+            </p>
+            <p className="mt-1 max-w-xs text-xs leading-relaxed text-white/80">
+              Transformando el sector agrícola con talento extraordinario.
+            </p>
           </div>
         </div>
+
+        <p className="text-xs leading-relaxed text-white/70 md:text-right">
+          © 2026 Unión de Productores de Caña de Joachín. Todos los derechos reservados.
+        </p>
       </div>
     </footer>
   )

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
 import { AlertCircle, Loader2, Plus, Save, Trash2, X } from 'lucide-react'
 import QuestionBuilder from './QuestionBuilder'
 import {
@@ -408,15 +409,28 @@ export default function VacancyEditorModal({
   const previewSlug = slugify(form.slug || form.title) || 'mi-vacante'
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 1 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 1, transition: { duration: 0.24 } }}
       className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="vacancy-editor-title"
     >
-      <div className="fixed inset-0 bg-black/45 backdrop-blur-[1px]" />
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.2, ease: 'easeOut' }}
+        className="fixed inset-0 bg-[#003A70]/40 backdrop-blur-[3px]"
+      />
 
-      <form
+      <motion.form
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96, y: 10 }}
+        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
         onSubmit={handleSubmit}
         noValidate
         className="relative z-10 flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
@@ -425,7 +439,7 @@ export default function VacancyEditorModal({
 
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#A7A9AC]/35 px-5 py-4">
           <div>
-            <h2 id="vacancy-editor-title" className="text-lg font-bold text-black">
+            <h2 id="vacancy-editor-title" className="text-lg font-extrabold tracking-tight text-[#003A70]">
               {modalTitle}
             </h2>
             <p className="text-xs text-[#636466]">
@@ -456,7 +470,7 @@ export default function VacancyEditorModal({
 
           <section className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-sm font-bold text-black sm:text-base">Datos de la vacante</h3>
+              <h3 className="text-sm font-bold text-[#003A70] sm:text-base">Datos de la vacante</h3>
               <button
                 type="button"
                 role="switch"
@@ -651,7 +665,7 @@ export default function VacancyEditorModal({
           <section className="space-y-3 border-t border-[#A7A9AC]/30 pt-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="text-sm font-bold text-black">
+                <h3 className="text-sm font-bold text-[#003A70]">
                   Documentos / Requisitos para candidatos APTOS
                 </h3>
                 <p className="text-xs text-[#636466]">
@@ -740,7 +754,7 @@ export default function VacancyEditorModal({
             )}
           </button>
         </div>
-      </form>
-    </div>
+      </motion.form>
+    </motion.div>
   )
 }

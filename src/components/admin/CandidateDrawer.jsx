@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
 import {
   AlertCircle,
   AlertTriangle,
@@ -165,20 +166,33 @@ export default function CandidateDrawer({
   }
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 1 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 1, transition: { duration: 0.28 } }}
       className="fixed inset-0 z-50 flex justify-end"
       role="dialog"
       aria-modal="true"
       aria-labelledby="candidate-drawer-title"
     >
-      <div
-        className="fixed inset-0 bg-black/40 backdrop-blur-[1px] transition-opacity"
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.22, ease: 'easeOut' }}
+        className="fixed inset-0 bg-[#003A70]/35 backdrop-blur-[3px]"
         onClick={() => {
           if (!isDeleting) onClose()
         }}
       />
 
-      <aside className="relative z-10 flex h-full w-full max-w-xl flex-col bg-white shadow-2xl">
+      <motion.aside
+        initial={{ x: '100%' }}
+        animate={{ x: 0 }}
+        exit={{ x: '100%' }}
+        transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
+        className="relative z-10 flex h-full w-full max-w-xl flex-col bg-white shadow-2xl"
+      >
         <div className="h-[3px] w-full shrink-0 bg-gradient-to-r from-[#BCD853] via-[#7EC34A] to-[#008F4C]" />
 
         <div className="flex shrink-0 items-start justify-between gap-3 border-b border-[#A7A9AC]/35 px-5 py-4">
@@ -191,11 +205,11 @@ export default function CandidateDrawer({
             </div>
             <h2
               id="candidate-drawer-title"
-              className="mt-2 truncate text-lg font-bold text-black sm:text-xl"
+              className="mt-2 truncate text-lg font-extrabold tracking-tight text-[#003A70] sm:text-xl"
             >
               {application.nombreCompleto || 'Sin nombre'}
             </h2>
-            <p className="mt-0.5 text-xs font-medium text-[#636466]">
+            <p className="mt-0.5 text-xs font-semibold text-[#636466]">
               {application.vacancyTitle || 'Vacante no especificada'}
             </p>
           </div>
@@ -223,7 +237,7 @@ export default function CandidateDrawer({
           )}
 
           <section className="rounded-2xl border border-[#A7A9AC]/35 bg-[#F5F6F7]/70 p-4">
-            <h3 className="text-xs font-bold tracking-wide text-[#636466] uppercase">
+            <h3 className="text-xs font-bold tracking-wide text-[#003A70] uppercase">
               Datos del candidato
             </h3>
 
@@ -325,7 +339,7 @@ export default function CandidateDrawer({
           </section>
 
           <section>
-            <h3 className="text-xs font-bold tracking-wide text-[#636466] uppercase">
+            <h3 className="text-xs font-bold tracking-wide text-[#003A70] uppercase">
               Motivos de filtro
             </h3>
             {motivos.length === 0 ? (
@@ -348,7 +362,7 @@ export default function CandidateDrawer({
           </section>
 
           <section>
-            <h3 className="text-xs font-bold tracking-wide text-[#636466] uppercase">
+            <h3 className="text-xs font-bold tracking-wide text-[#003A70] uppercase">
               Desglose de respuestas ({answers.length})
             </h3>
             {answers.length === 0 ? (
@@ -396,7 +410,7 @@ export default function CandidateDrawer({
             <div className="flex items-center justify-between gap-2">
               <label
                 htmlFor="candidate-internal-notes"
-                className="text-xs font-bold tracking-wide text-[#636466] uppercase"
+                className="text-xs font-bold tracking-wide text-[#003A70] uppercase"
               >
                 Notas internas
               </label>
@@ -506,7 +520,7 @@ export default function CandidateDrawer({
             </div>
           )}
         </div>
-      </aside>
-    </div>
+      </motion.aside>
+    </motion.div>
   )
 }
