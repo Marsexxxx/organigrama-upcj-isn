@@ -1,0 +1,391 @@
+[
+  {
+    "id": "operador-tractocamion-ruta",
+    "slug": "operador-tractocamion-ruta",
+    "title": "Operador de Tractocamión Ruta (Doble Articulado - Zafra 26-27)",
+    "company": "UPCJ",
+    "category": "Operativa",
+    "active": true,
+    "priority": 1,
+    "location": "Taller Agrícola, La Tinaja, Ver. (antes de Pedregal, después del Parque Industrial)",
+    "zones": "La Tinaja, Tierra Blanca, Piedras Negras y Cuichapa",
+    "salarySummary": "Salario diario base $500 brutos + $3 por km (mín. 1,000 km/semana) + compensaciones",
+    "showSalary": true,
+    "benefitsSummary": "Prestaciones de ley y compensaciones por desempeño",
+    "contactType": "whatsapp",
+    "contactValue": "522293940005",
+    "extraPhones": ["229 394 0048", "55 4351 8161", "229 394 0085"],
+    "requiredDocs": [
+      "Licencia Estatal tipo B de Veracruz vigente",
+      "Licencia Federal tipo E (doble articulado) vigente",
+      "Apto médico vigente",
+      "Constancia de Capacitación SICT tipo E (si cuenta con ella)"
+    ],
+    "questions": [
+      {
+        "id": "lic_estatal_b",
+        "label": "¿Cuentas con Licencia Estatal tipo B de Veracruz vigente?",
+        "isEliminatory": true,
+        "options": [
+          { "value": "si", "label": "Sí, vigente", "outcome": "pass", "reason": "Licencia Estatal B Veracruz vigente" },
+          { "value": "no", "label": "No / Vencida", "outcome": "fail", "reason": "Sin Licencia Estatal B de Veracruz vigente" }
+        ]
+      },
+      {
+        "id": "lic_federal",
+        "label": "¿Con qué Licencia Federal vigente cuentas?",
+        "isEliminatory": true,
+        "options": [
+          { "value": "federal_e", "label": "Federal tipo E (doble articulado) vigente", "outcome": "pass", "reason": "Licencia Federal E vigente" },
+          { "value": "federal_b", "label": "Solo Federal tipo B vigente", "outcome": "review", "reason": "Solo tiene Federal B vigente (candidato potencial para Tractocamión Patio)" },
+          { "value": "ninguna", "label": "No cuento con federal / Vencida", "outcome": "fail", "reason": "Sin Licencia Federal vigente" }
+        ]
+      },
+      {
+        "id": "apto_medico",
+        "label": "¿Tienes tu Apto Médico vigente?",
+        "isEliminatory": true,
+        "options": [
+          { "value": "si", "label": "Sí, vigente", "outcome": "pass", "reason": "Apto médico vigente" },
+          { "value": "tramite", "label": "En trámite / Por renovar", "outcome": "review", "reason": "Apto médico en trámite o renovación" },
+          { "value": "no", "label": "No cuento con apto médico", "outcome": "fail", "reason": "Sin apto médico vigente" }
+        ]
+      },
+      {
+        "id": "traslado",
+        "label": "¿Tienes facilidad de traslado a Taller Agrícola La Tinaja y zonas de fincas?",
+        "isEliminatory": true,
+        "options": [
+          { "value": "si", "label": "Sí, sin problema", "outcome": "pass", "reason": "Facilidad de traslado confirmada" },
+          { "value": "no", "label": "No tengo facilidad de traslado", "outcome": "fail", "reason": "Sin facilidad de traslado a base" }
+        ]
+      },
+      {
+        "id": "exp_doble_articulado",
+        "label": "¿Cuántos años de experiencia tienes operando doble articulado?",
+        "isEliminatory": false,
+        "options": [
+          { "value": "mas_3", "label": "Más de 3 años", "outcome": "info", "reason": "Más de 3 años en doble articulado" },
+          { "value": "1_a_3", "label": "1 a 3 años", "outcome": "info", "reason": "1 a 3 años en doble articulado" },
+          { "value": "menos_1", "label": "Menos de 1 año", "outcome": "info", "reason": "Menos de 1 año en doble articulado" }
+        ]
+      },
+      {
+        "id": "constancia_sict",
+        "label": "¿Cuentas con Constancia de Capacitación SICT tipo E?",
+        "isEliminatory": false,
+        "options": [
+          { "value": "si", "label": "Sí", "outcome": "info", "reason": "Cuenta con Constancia SICT tipo E" },
+          { "value": "no", "label": "No", "outcome": "info", "reason": "Sin Constancia SICT tipo E" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "operador-tractocamion-patio",
+    "slug": "operador-tractocamion-patio",
+    "title": "Operador de Tractocamión Patio (Movedor de Patio)",
+    "company": "UPCJ",
+    "category": "Operativa",
+    "active": true,
+    "priority": 2,
+    "location": "Amatlán de los Reyes, Ver. (Contratación UPCJ Cotaxtla)",
+    "zones": "Amatlán de los Reyes y zonas cercanas",
+    "salarySummary": "Salario diario base $500 brutos + compensaciones",
+    "showSalary": true,
+    "benefitsSummary": "Prestaciones de ley y compensaciones",
+    "contactType": "whatsapp",
+    "contactValue": "522293940005",
+    "extraPhones": ["229 394 0048", "55 4351 8161", "229 394 0085"],
+    "requiredDocs": [
+      "Licencia Estatal tipo B de Veracruz vigente",
+      "Licencia Federal tipo B vigente",
+      "Apto médico vigente"
+    ],
+    "questions": [
+      {
+        "id": "lic_estatal_b",
+        "label": "¿Cuentas con Licencia Estatal tipo B de Veracruz vigente?",
+        "isEliminatory": true,
+        "options": [
+          { "value": "si", "label": "Sí, vigente", "outcome": "pass", "reason": "Licencia Estatal B Veracruz vigente" },
+          { "value": "no", "label": "No / Vencida", "outcome": "fail", "reason": "Sin Licencia Estatal B de Veracruz vigente" }
+        ]
+      },
+      {
+        "id": "lic_federal_b",
+        "label": "¿Cuentas con Licencia Federal tipo B (o E) vigente?",
+        "isEliminatory": true,
+        "options": [
+          { "value": "si", "label": "Sí, Federal B o E vigente", "outcome": "pass", "reason": "Licencia Federal vigente" },
+          { "value": "no", "label": "No / Vencida", "outcome": "fail", "reason": "Sin Licencia Federal B vigente" }
+        ]
+      },
+      {
+        "id": "apto_medico",
+        "label": "¿Tienes tu Apto Médico vigente?",
+        "isEliminatory": true,
+        "options": [
+          { "value": "si", "label": "Sí, vigente", "outcome": "pass", "reason": "Apto médico vigente" },
+          { "value": "tramite", "label": "En trámite / Por renovar", "outcome": "review", "reason": "Apto médico en trámite" },
+          { "value": "no", "label": "No cuento con apto médico", "outcome": "fail", "reason": "Sin apto médico vigente" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "operador-lowboy",
+    "slug": "operador-lowboy",
+    "title": "Operador de Lowboy",
+    "company": "UPCJ",
+    "category": "Operativa",
+    "active": true,
+    "priority": 3,
+    "location": "Taller Agrícola La Tinaja y fincas agrícolas",
+    "zones": "La Tinaja, Tierra Blanca, Piedras Negras y Cuichapa",
+    "salarySummary": "$3,100 brutos semanales (jornada de 8 horas)",
+    "showSalary": true,
+    "benefitsSummary": "Prestaciones de ley y seguro de vida (18 meses)",
+    "contactType": "whatsapp",
+    "contactValue": "522293940005",
+    "extraPhones": ["229 394 0048", "55 4351 8161", "229 394 0085"],
+    "requiredDocs": [
+      "Licencia Estatal B de Veracruz vigente",
+      "Licencia Federal B y E vigente",
+      "Apto médico vigente"
+    ],
+    "questions": [
+      {
+        "id": "lic_estatal_b",
+        "label": "¿Cuentas con Licencia Estatal tipo B de Veracruz vigente?",
+        "isEliminatory": true,
+        "options": [
+          { "value": "si", "label": "Sí, vigente", "outcome": "pass", "reason": "Licencia Estatal B vigente" },
+          { "value": "no", "label": "No / Vencida", "outcome": "fail", "reason": "Sin Licencia Estatal B vigente" }
+        ]
+      },
+      {
+        "id": "lic_federal_be_apto",
+        "label": "¿Cuentas con Licencia Federal B y E + Apto Médico vigentes?",
+        "isEliminatory": true,
+        "options": [
+          { "value": "ambas", "label": "Sí, Federal B y E + Apto vigente", "outcome": "pass", "reason": "Federal B y E + Apto médico vigentes" },
+          { "value": "solo_b", "label": "Solo Federal B + Apto vigente", "outcome": "review", "reason": "Solo cuenta con Federal B (sin tipo E)" },
+          { "value": "no", "label": "No / Vencidas", "outcome": "fail", "reason": "No cumple licencias federales o apto médico" }
+        ]
+      },
+      {
+        "id": "exp_lowboy_amarre",
+        "label": "¿Tienes experiencia operando Lowboy y en sujeción/amarre de maquinaria pesada?",
+        "isEliminatory": true,
+        "options": [
+          { "value": "si", "label": "Sí, experiencia comprobable", "outcome": "pass", "reason": "Experiencia en Lowboy y amarre de maquinaria" },
+          { "value": "no", "label": "No tengo experiencia en Lowboy", "outcome": "fail", "reason": "Sin experiencia en Lowboy o sujeción de maquinaria" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "operador-volteo",
+    "slug": "operador-volteo",
+    "title": "Operador de Volteo",
+    "company": "UPCJ",
+    "category": "Operativa",
+    "active": true,
+    "priority": 4,
+    "location": "Fincas La Tinaja, Tierra Blanca, Piedras Negras y Cuichapa",
+    "zones": "La Tinaja, Tierra Blanca, Piedras Negras y Cuichapa",
+    "salarySummary": "Sueldo competitivo (información en entrevista)",
+    "showSalary": false,
+    "benefitsSummary": "Prestaciones de ley y seguro de vida (18 meses)",
+    "contactType": "whatsapp",
+    "contactValue": "522293940005",
+    "extraPhones": ["229 394 0048", "55 4351 8161", "229 394 0085"],
+    "requiredDocs": [
+      "Licencia Estatal tipo B de Veracruz vigente",
+      "INE, CURP, RFC y comprobante de domicilio"
+    ],
+    "questions": [
+      {
+        "id": "lic_estatal_b",
+        "label": "¿Cuentas con Licencia Estatal tipo B de Veracruz vigente? (No requiere federal)",
+        "isEliminatory": true,
+        "options": [
+          { "value": "si", "label": "Sí, vigente", "outcome": "pass", "reason": "Licencia Estatal B vigente" },
+          { "value": "no", "label": "No / Vencida", "outcome": "fail", "reason": "Sin Licencia Estatal B vigente" }
+        ]
+      },
+      {
+        "id": "exp_volteo",
+        "label": "¿Cuánta experiencia tienes operando camión de volteo?",
+        "isEliminatory": true,
+        "options": [
+          { "value": "2_mas", "label": "2 años o más", "outcome": "pass", "reason": "Experiencia mínima de 2 años cumplida" },
+          { "value": "1_ano", "label": "Entre 1 y 2 años", "outcome": "review", "reason": "Experiencia menor a 2 años en volteo" },
+          { "value": "sin_exp", "label": "Menos de 1 año / Sin experiencia", "outcome": "fail", "reason": "No cumple experiencia mínima en volteo" }
+        ]
+      },
+      {
+        "id": "transporte_propio",
+        "label": "¿Cuentas con transporte propio para trasladarte a las fincas?",
+        "isEliminatory": true,
+        "options": [
+          { "value": "si", "label": "Sí, tengo transporte propio", "outcome": "pass", "reason": "Transporte propio confirmado" },
+          { "value": "no", "label": "No cuento con transporte propio", "outcome": "fail", "reason": "Sin transporte propio indispensable" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "operador-tractor-cosecha",
+    "slug": "operador-tractor-cosecha",
+    "title": "Operador de Tractor (Área de Cosecha)",
+    "company": "UPCJ",
+    "category": "Operativa",
+    "active": true,
+    "priority": 5,
+    "location": "Zona Cuichapa, La Patrona, Amatlán y Coetzala",
+    "zones": "Cuichapa, La Patrona, Amatlán, Coetzala",
+    "salarySummary": "$3,100 brutos semanales",
+    "showSalary": true,
+    "benefitsSummary": "Prestaciones de ley y seguro de vida (18 meses)",
+    "contactType": "whatsapp",
+    "contactValue": "522293940005",
+    "extraPhones": ["229 394 0048", "55 4351 8161", "229 394 0085"],
+    "requiredDocs": [
+      "INE, CURP, RFC, NSS y comprobante de domicilio",
+      "Referencias laborales en operación de tractor"
+    ],
+    "questions": [
+      {
+        "id": "exp_tractor",
+        "label": "¿Cuentas con experiencia comprobable operando tractor agrícola?",
+        "isEliminatory": true,
+        "options": [
+          { "value": "si", "label": "Sí, experiencia comprobable", "outcome": "pass", "reason": "Experiencia comprobable en tractor agrícola" },
+          { "value": "no", "label": "No tengo experiencia", "outcome": "fail", "reason": "Sin experiencia comprobable en tractor agrícola" }
+        ]
+      },
+      {
+        "id": "zona_residencia",
+        "label": "¿Radicas en Cuichapa, La Patrona, Amatlán, Coetzala o comunidades cercanas?",
+        "isEliminatory": true,
+        "options": [
+          { "value": "si", "label": "Sí, radico cerca de la zona", "outcome": "pass", "reason": "Residencia dentro de la zona operativa" },
+          { "value": "no", "label": "No, vivo lejos de esa zona", "outcome": "fail", "reason": "No radica cerca de la zona operativa" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "auxiliar-logistica-zafra",
+    "slug": "auxiliar-logistica-zafra",
+    "title": "Auxiliar de Logística (Temporal Zafra)",
+    "company": "UPCJ",
+    "category": "Operativa",
+    "active": true,
+    "priority": 6,
+    "location": "Taller Agrícola, La Tinaja, Ver.",
+    "zones": "La Tinaja y zonas aledañas",
+    "salarySummary": "$14,000 mensuales brutos (pago semanal) — Jornada de 8 horas",
+    "showSalary": true,
+    "benefitsSummary": "Prestaciones de ley y seguro de vida (18 meses)",
+    "contactType": "whatsapp",
+    "contactValue": "522293940005",
+    "extraPhones": ["229 394 0048", "55 4351 8161", "229 394 0085"],
+    "requiredDocs": [
+      "Currículum vitae actualizado",
+      "INE, CURP, Constancia de Situación Fiscal y NSS"
+    ],
+    "questions": [
+      {
+        "id": "excel_intermedio",
+        "label": "¿Cuál es tu nivel de manejo de Microsoft Excel?",
+        "isEliminatory": true,
+        "options": [
+          { "value": "intermedio_avanzado", "label": "Intermedio / Avanzado (tablas dinámicas, fórmulas)", "outcome": "pass", "reason": "Cumple nivel de Excel intermedio" },
+          { "value": "basico", "label": "Básico", "outcome": "review", "reason": "Solo maneja Excel básico" },
+          { "value": "nulo", "label": "No manejo Excel", "outcome": "fail", "reason": "No cuenta con manejo de Excel" }
+        ]
+      },
+      {
+        "id": "gps_rastreo",
+        "label": "¿Tienes experiencia en rastreo satelital / plataformas GPS?",
+        "isEliminatory": true,
+        "options": [
+          { "value": "si", "label": "Sí, experiencia directa", "outcome": "pass", "reason": "Experiencia en rastreo satelital/GPS" },
+          { "value": "nociones", "label": "Nociones básicas / Fácil aprendizaje", "outcome": "review", "reason": "Conocimiento básico de GPS" },
+          { "value": "no", "label": "Ninguna experiencia", "outcome": "fail", "reason": "Sin experiencia en rastreo satelital/GPS" }
+        ]
+      },
+      {
+        "id": "zona_tinaja",
+        "label": "¿Radicas en La Tinaja o zonas aledañas?",
+        "isEliminatory": true,
+        "options": [
+          { "value": "si", "label": "Sí", "outcome": "pass", "reason": "Radica en La Tinaja o aledaños" },
+          { "value": "no", "label": "No", "outcome": "fail", "reason": "No radica en La Tinaja ni aledaños" }
+        ]
+      },
+      {
+        "id": "disp_zafra",
+        "label": "¿Tienes disponibilidad para contrato temporal durante la temporada de zafra?",
+        "isEliminatory": true,
+        "options": [
+          { "value": "si", "label": "Sí, disponible", "outcome": "pass", "reason": "Disponibilidad para temporada de zafra" },
+          { "value": "no", "label": "No", "outcome": "fail", "reason": "Sin disponibilidad temporal de zafra" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "auxiliar-produccion-siembra",
+    "slug": "auxiliar-produccion-siembra",
+    "title": "Auxiliar de Producción (Área de Campo)",
+    "company": "UPCJ",
+    "category": "Operativa",
+    "active": true,
+    "priority": 7,
+    "location": "Fincas en Tierra Blanca, Piedras Negras y zonas aledañas a La Tinaja",
+    "zones": "Tierra Blanca, Piedras Negras y La Tinaja",
+    "salarySummary": "$3,000 brutos semanales",
+    "showSalary": true,
+    "benefitsSummary": "Prestaciones de ley y seguro de vida (18 meses)",
+    "contactType": "whatsapp",
+    "contactValue": "522293940005",
+    "extraPhones": ["229 394 0048", "55 4351 8161", "229 394 0085"],
+    "requiredDocs": [
+      "INE, CURP, RFC (Constancia de Situación Fiscal), NSS y comprobante de domicilio",
+      "No requiere licencia de conducir"
+    ],
+    "questions": [
+      {
+        "id": "traslado_propio",
+        "label": "¿Puedes trasladarte diariamente por tus propios medios? (No contamos con transporte de personal)",
+        "isEliminatory": true,
+        "options": [
+          { "value": "si", "label": "Sí, por mis propios medios", "outcome": "pass", "reason": "Traslado diario por propios medios confirmado" },
+          { "value": "no", "label": "No puedo trasladarme por mi cuenta", "outcome": "fail", "reason": "No cuenta con traslado propio" }
+        ]
+      },
+      {
+        "id": "trabajo_campo",
+        "label": "¿Tienes disponibilidad para realizar actividades operativas en campo?",
+        "isEliminatory": true,
+        "options": [
+          { "value": "si", "label": "Sí, disponible para campo", "outcome": "pass", "reason": "Disponibilidad para trabajo en campo" },
+          { "value": "no", "label": "No busco trabajo en campo", "outcome": "fail", "reason": "Sin disponibilidad para trabajo en campo" }
+        ]
+      },
+      {
+        "id": "horario_6x1",
+        "label": "¿Tienes disponibilidad para laborar en esquema de horario 6x1?",
+        "isEliminatory": true,
+        "options": [
+          { "value": "si", "label": "Sí, sin problema", "outcome": "pass", "reason": "Disponibilidad para horario 6x1" },
+          { "value": "no", "label": "No puedo cubrir horario 6x1", "outcome": "fail", "reason": "Sin disponibilidad para horario 6x1" }
+        ]
+      }
+    ]
+  }
+]
